@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sala Matemágica · Matemática que parece brincadeira</title>
+<meta name="description" content="Jogo educativo de matemática para a educação infantil e os primeiros anos. Contas, contagem de objetos e personagens que comemoram cada acerto. Grátis e sem anúncios.">
+<meta name="theme-color" content="#e9eee6">
+<meta property="og:title" content="Sala Matemágica">
+<meta property="og:description" content="Matemática que parece brincadeira. Grátis, sem anúncios.">
+<meta property="og:image" content="escola.jpg">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Nunito;src:url(nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --wall:#e9eee6; --wall2:#dfe6db; --ink:#22262d; --ink2:#4a5058;
+  --board:#a1bd92; --board-d:#5f8a55; --frame:#e8c39d; --wood:#dba866; --wood-d:#b98445;
+  --coral:#d9706b; --sun:#f5c04a; --ok:#2f9e5a; --bad:#d9534f; --card:#fffdf8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--wall);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(233,238,230,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(34,38,45,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:19px;letter-spacing:-.01em}
+.brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.top-links{display:flex;align-items:center;gap:6px}
+.mini-link{text-decoration:none;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;color:var(--ink)}
+.mini-link:hover{background:#fff}
+.mini-cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,70px);align-items:center}
+.eyebrow{display:inline-block;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink2);box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.eyebrow b{color:var(--board-d)}
+h1{text-wrap:balance;font-weight:900;font-size:clamp(40px,6.4vw,76px);line-height:.98;letter-spacing:-.025em;margin:18px 0 18px}
+h1 em{font-style:normal}
+.lousa{position:relative;background:var(--board);border:clamp(10px,1.4vw,16px) solid var(--frame);border-radius:20px;padding:clamp(30px,4vw,48px) clamp(24px,3.4vw,44px) clamp(40px,5vw,58px);box-shadow:0 18px 36px -18px rgba(34,38,45,.4),inset 0 0 40px rgba(255,255,255,.12);overflow:hidden}
+.lousa h1{color:#fff;margin:0;font-size:clamp(36px,5.2vw,64px);line-height:1.02;text-shadow:0 2px 0 rgba(0,0,0,.08);position:relative}
+.giz{position:absolute;color:rgba(255,255,255,.42);font-weight:800;font-size:clamp(14px,1.4vw,18px);transform:rotate(-8deg)}
+.g1{top:12px;right:22px}.g2{bottom:16px;left:22px;font-size:20px}.g3{bottom:14px;right:90px;transform:rotate(6deg)}
+.apag{position:absolute;bottom:0;right:22px;width:64px;height:16px;background:#3b3f46;border-radius:6px 6px 0 0;box-shadow:inset 0 -5px 0 var(--coral)}
+.lead{margin-top:30px;font-size:clamp(19px,1.9vw,23px);line-height:1.35;color:var(--ink);max-width:30ch;font-weight:800;text-wrap:balance}
+.para{margin-top:8px;font-size:15px;color:var(--board-d);font-weight:800}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:32px}
+.play{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;border-radius:16px;padding:14px 22px 14px 18px;box-shadow:0 6px 0 #0d0f12;transition:transform .12s,box-shadow .12s}
+.play:active{transform:translateY(4px);box-shadow:0 2px 0 #0d0f12}
+.play svg{width:28px;height:28px;flex:none}
+.play small{display:block;font-size:12px;opacity:.75;font-weight:700;line-height:1}
+.play span{display:block;font-size:19px;font-weight:900;line-height:1.15}
+.trust{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--ink2)}
+.trust i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.trust i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+/* telefone */
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:clamp(30px,5vw,60px);position:relative}
+.try{font-size:15px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.try b{color:var(--ink)}
+.phone{position:relative;width:min(84vw,350px);aspect-ratio:720/1418;border-radius:40px;padding:10px;background:#15171b;box-shadow:0 30px 60px -20px rgba(34,38,45,.45),0 0 0 2px #2b2f36 inset}
+@media (min-width:901px){.phone{width:min(350px,calc(68vh * 720 / 1418 + 20px))}}
+.screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:url(jogo.jpg) center/100% 100% no-repeat var(--wall);container-type:inline-size;text-align:left;font-family:Roboto,system-ui,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none}
+.hud{position:absolute;left:5%;right:4%;top:2.6%;display:flex;justify-content:space-between;align-items:flex-start;color:#1d1d1f}
+.hud .pts{font-weight:800;font-size:6.2cqw;line-height:1.1}
+.hud .lvl{font-weight:700;font-size:4.1cqw;margin-top:.6cqw}
+.hud .right{display:flex;align-items:center;gap:4cqw;font-size:5cqw;font-weight:700;margin-top:1.4cqw}
+.hud button{all:unset;cursor:pointer;font-weight:600;font-size:4.6cqw}
+.q{position:absolute;left:10.6%;right:11%;top:23.8%;height:21.6%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12.6cqw;letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.q.count{flex-direction:column;gap:2.5cqw}
+.frow{display:flex;gap:2.5cqw;justify-content:center}
+.frow img{width:15cqw;height:15cqw;object-fit:contain}
+.ans{position:absolute;left:6%;right:6%;top:47.7%;height:14.9%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3.2cqw 4.7cqw}
+.ans button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#22262d;color:#fff;border-radius:3.6cqw;font-weight:700;font-size:7.4cqw;position:relative;transition:transform .08s,background .2s;-webkit-tap-highlight-color:transparent}
+.ans button:active{transform:scale(.96)}
+.ans button.ok{background:var(--ok)}
+.ans button.bad{background:var(--bad)}
+.ans button.hint{box-shadow:0 0 0 1.2cqw #34c06a inset}
+.ans button.ok::after,.ans button.hint::after{content:"✓";position:absolute;right:4cqw;font-size:5.5cqw}
+.ans button.bad::after{content:"✕";position:absolute;right:4cqw;font-size:5cqw}
+.ans button.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-1.5cqw)}75%{transform:translateX(1.5cqw)}}
+.bubble{position:absolute;right:30%;top:63%;max-width:52%;background:#fff;border-radius:4cqw;padding:2.6cqw 3.8cqw;font-size:4.6cqw;font-weight:700;color:#1d1d1f;box-shadow:0 1cqw 3cqw rgba(0,0,0,.14);opacity:0;transform:translateY(2cqw) scale(.9);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none;text-align:center;line-height:1.25}
+.bubble::after{content:"";position:absolute;right:-2.2cqw;bottom:2.8cqw;border:2.4cqw solid transparent;border-left-color:#fff;border-right:0}
+.bubble.show{opacity:1;transform:none}
+.star{position:absolute;font-size:6cqw;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(40deg)}}
+
+.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:400px}
+.modes button{all:unset;cursor:pointer;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800;color:var(--ink2);box-shadow:0 2px 0 rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* piso de madeira */
+.floor{height:clamp(26px,4vw,44px);background:repeating-linear-gradient(90deg,var(--wood) 0 90px,var(--wood-d) 90px 92px);border-top:4px solid #c99556}
+
+/* seções */
+section{padding:clamp(56px,8vw,100px) 0}
+.sec-h{max-width:680px;margin:0 auto clamp(30px,4vw,48px);text-align:center}
+.sec-h h2{font-weight:900;font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em}
+.sec-h p{margin-top:12px;font-size:clamp(16px,1.6vw,19px);color:var(--ink2);line-height:1.5}
+.feat{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--wall);border-radius:24px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.card h3{font-weight:900;font-size:22px;letter-spacing:-.01em}
+.card p{color:var(--ink2);font-size:16px;line-height:1.5}
+.ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;background:var(--board-d);margin-bottom:4px}
+.ops{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.ops span{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}
+.fr{display:flex;gap:6px;margin-top:auto;padding-top:8px}
+.fr img{width:48px;height:48px;object-fit:contain}
+.lv{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:8px}
+.lv div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);white-space:nowrap}
+.lv i{height:10px;border-radius:5px;background:var(--board-d);display:block}
+.chars{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:auto;padding-top:10px;height:150px}
+.chars img{height:100%;width:auto;object-fit:contain}
+.chars img:nth-child(3){height:88%}
+.fix{margin-top:auto;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fix span{height:42px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;gap:6px}
+.fix .g{box-shadow:0 0 0 4px #34c06a inset}
+.fix .r{background:var(--bad)}
+.acc{list-style:none;margin-top:auto;padding-top:6px;display:grid;gap:7px}
+.acc li{font-size:15px;color:var(--ink2);display:flex;gap:9px;align-items:flex-start;line-height:1.35}
+.acc li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:6px;background:var(--board) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* público */
+.who .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.who .box{border-radius:28px;padding:clamp(24px,3.4vw,40px);display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;overflow:hidden}
+.who .teach{background:var(--ink);color:#fff}
+.who .fam{background:var(--board);color:#183018}
+.who h3{font-size:clamp(24px,2.6vw,32px);font-weight:900;line-height:1.08;letter-spacing:-.015em}
+.who p{margin-top:12px;font-size:16px;line-height:1.55;opacity:.88}
+.who .shot{width:clamp(120px,13vw,170px);border-radius:18px;border:6px solid #0f1114;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.who .fam .shot{border-color:#183018}
+
+/* galeria */
+.gal{background:var(--card);padding-bottom:clamp(56px,8vw,100px)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(18px,4vw,40px) 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:none;width:clamp(200px,24vw,250px);scroll-snap-align:center}
+.track img{width:100%;aspect-ratio:540/1066;object-fit:cover;object-position:top;border-radius:24px;border:7px solid #15171b;background:#15171b;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.track figcaption{text-align:center;margin-top:12px;font-size:15px;color:var(--ink2)}
+.nav{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.nav button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px}
+
+.tut{background:var(--wall);padding:clamp(48px,7vw,86px) 0}
+.tut-box{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr auto;gap:clamp(24px,4vw,48px);align-items:center}
+.tut-box h2{font-size:clamp(26px,3.4vw,40px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.tut-box p{margin-top:14px;color:#c9ccd1;font-size:17px;line-height:1.55;max-width:48ch}
+.tut-cta{display:inline-block;margin-top:24px;background:var(--sun);color:var(--ink);text-decoration:none;font-weight:900;font-size:17px;padding:15px 26px;border-radius:14px}
+.tut-box img{width:clamp(130px,15vw,200px);border-radius:18px;border:6px solid #0f1114}
+@media (max-width:700px){.tut-box{grid-template-columns:1fr}.tut-box img{width:58%;justify-self:center}.tut-cta{display:block;text-align:center}}
+/* final */
+.final{padding:0;background:#87c6ec}
+.final .in{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,70px) clamp(18px,4vw,40px)}
+.final h2{font-weight:900;font-size:clamp(32px,4.4vw,52px);line-height:1.02;letter-spacing:-.02em;color:#0f2a3a}
+.final p{margin:14px 0 26px;font-size:18px;color:#1d3d50;line-height:1.5;max-width:30ch}
+.final img{border-radius:24px;box-shadow:0 20px 40px -16px rgba(0,0,0,.35)}
+footer{background:var(--ink);color:#c9ccd1;padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:14px;line-height:1.6}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .lead{margin:0 auto}
+  .cta-row{justify-content:center}
+  .trust{justify-content:center}
+  .grid{grid-template-columns:1fr 1fr}
+  .who .two{grid-template-columns:1fr}
+  .final .in{grid-template-columns:1fr;text-align:center}
+  .final p{margin-left:auto;margin-right:auto}
+}
+@media (max-width:600px){
+  .top .wrap{height:56px;gap:6px}
+  .brand{font-size:15.5px;gap:8px;white-space:nowrap}
+  .brand img{width:30px;height:30px}
+  .mini-link{font-size:14px;padding:8px 9px}
+  .mini-cta{font-size:13px;padding:8px 12px}
+  .grid{grid-template-columns:1fr}
+  .who .box{grid-template-columns:1fr;text-align:left}
+  .who .shot{width:62%;justify-self:center}
+  h1{margin-top:14px}
+  .play{width:100%;justify-content:center}
+}
+@media (max-width:374px){
+  .brand{font-size:0;gap:0}
+  .brand img{width:32px;height:32px}
+  .mini-link{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt="">Sala Matemágica</a>
+    <div class="top-links">
+      <a class="mini-link" href="tutorial.html">Tutorial</a>
+      <a class="mini-cta" href="https://play.google.com/store/apps/details?id=com.fabriciofidelis.salamatemagica" target="_blank" rel="noopener">Baixar grátis</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="lousa">
+        <span class="giz g1">2 + 3</span><span class="giz g2">★</span><span class="giz g3">7 × 1</span>
+        <h1>Matemática que parece brincadeira.</h1>
+        <div class="apag" aria-hidden="true"></div>
+      </div>
+      <div class="cta-row">
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.fabriciofidelis.salamatemagica" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
+          <div><small>Baixe na</small><span>Play Store, grátis</span></div>
+        </a>
+        <div class="trust"><i>Sem anúncios</i><i>Nenhum dado coletado</i></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="try">👇 <b>Experimente aqui:</b> toque na resposta certa</p>
+      <div class="phone">
+        <div class="screen" id="screen">
+          <div class="hud">
+            <div><div class="pts">✨ Pontos: <span id="pts">0</span></div><div class="lvl">Nível <span id="lvl">1</span></div></div>
+            <div class="right"><span>❤️ <span id="lives">7</span>/7</span><button id="reset" type="button">Reiniciar</button></div>
+          </div>
+          <div class="q" id="q">2 + 3 = ?</div>
+          <div class="ans" id="ans"></div>
+          <div class="bubble" id="bubble"></div>
+        </div>
+      </div>
+      <div class="modes" id="modes">
+        <button type="button" data-m="add" aria-pressed="true">+ Adição</button>
+        <button type="button" data-m="sub" aria-pressed="false">− Subtração</button>
+        <button type="button" data-m="mul" aria-pressed="false">× Multiplicação</button>
+        <button type="button" data-m="div" aria-pressed="false">÷ Divisão</button>
+        <button type="button" data-m="count" aria-pressed="false">🍎 Contagem</button>
+      </div>
+    </div>
+  </div>
+  <div class="floor"></div>
+</div>
+
+<section class="feat">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Tudo o que uma boa aula de matemática tem</h2>
+      <p>Desafios curtos, retorno na hora e um progresso que a criança vê crescer.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">±</div>
+        <h3>As quatro operações</h3>
+        <p>Adição, subtração, multiplicação e divisão. Uma de cada vez, em sequência ou misturadas.</p>
+        <div class="ops"><span>+</span><span>−</span><span>×</span><span>÷</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:var(--coral)">🍎</div>
+        <h3>Contagem de objetos</h3>
+        <p>Para quem está começando: a criança conta as figuras na lousa e escolhe o número certo.</p>
+        <div class="fr"><img src="maca.png" alt=""><img src="uva.png" alt=""><img src="laranja.png" alt=""><img src="melancia.png" alt=""></div>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:var(--sun);color:var(--ink)">★</div>
+        <h3>Cinco níveis</h3>
+        <p>Dos números de 0 a 5 até os de 0 a 100. O jogo também pode subir de nível sozinho.</p>
+        <div class="lv">
+          <div><i style="width:10%"></i>Super fácil</div>
+          <div><i style="width:22%"></i>Fácil</div>
+          <div><i style="width:34%"></i>Médio</div>
+          <div><i style="width:48%"></i>Difícil</div>
+          <div><i style="width:62%"></i>Muito difícil</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:var(--ok)">✓</div>
+        <h3>Errar também ensina</h3>
+        <p>Quando a criança erra, o jogo mostra a resposta certa e ela toca nela antes de seguir.</p>
+        <div class="fix"><span class="r">10 ✕</span><span class="g">12 ✓</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:#6a7fd0">🦖</div>
+        <h3>Personagens para liberar</h3>
+        <p>Professora, Dino e Astronauta, cada um com cenário, falas e objetos próprios.</p>
+        <div class="chars"><img src="prof.png" alt="Professora"><img src="dino.png" alt="Dino"><img src="astro.png" alt="Astronauta"></div>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:var(--ink)">♿</div>
+        <h3>Feito para todas as crianças</h3>
+        <p>Opções de acessibilidade salvas para cada aluno:</p>
+        <ul class="acc">
+          <li>Modo simplificado, com conta grande e alto contraste</li>
+          <li>Só 2 respostas, bem diferentes entre si</li>
+          <li>Responder falando, sem tocar na tela</li>
+          <li>Narração das contas em voz alta</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="who">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Na escola e em casa</h2>
+    </div>
+    <div class="two">
+      <div class="box teach">
+        <div>
+          <h3>Para professores</h3>
+          <p>Cadastre cada aluno no mesmo aparelho. Recorde, nível, acertos e erros ficam separados, e tem ranking da turma.</p>
+        </div>
+        <img class="shot" src="aluno.jpg" alt="Tela de detalhes do aluno">
+      </div>
+      <div class="box fam">
+        <div>
+          <h3>Para a família</h3>
+          <p>Sem anúncios e sem coleta de dados. O cronômetro é opcional, para a criança jogar sem pressa.</p>
+        </div>
+        <img class="shot" src="menu.jpg" alt="Menu do jogo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gal">
+  <div class="sec-h" style="padding-top:clamp(56px,8vw,100px)">
+    <h2>Veja o jogo por dentro</h2>
+  </div>
+  <div class="track" id="track">
+    <figure><img src="acerto.jpg" alt="" loading="lazy"><figcaption>Cada acerto é comemorado</figcaption></figure>
+    <figure><img src="dino_jogo.jpg" alt="" loading="lazy"><figcaption>Jogando com o Dino</figcaption></figure>
+    <figure><img src="conta.jpg" alt="" loading="lazy"><figcaption>Escolha o tipo de conta</figcaption></figure>
+    <figure><img src="dificuldade.jpg" alt="" loading="lazy"><figcaption>Do super fácil ao muito difícil</figcaption></figure>
+    <figure><img src="astronauta.jpg" alt="" loading="lazy"><figcaption>A Astronauta e seu cenário</figcaption></figure>
+    <figure><img src="personagens.jpg" alt="" loading="lazy"><figcaption>Personagens para escolher</figcaption></figure>
+    <figure><img src="dino_menu.jpg" alt="" loading="lazy"><figcaption>O menu muda com o personagem</figcaption></figure>
+  </div>
+  <div class="nav"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Próxima">→</button></div>
+</div>
+
+<section class="tut">
+  <div class="wrap">
+    <div class="tut-box">
+      <div>
+        <h2>É a primeira vez? Tem um tutorial completo.</h2>
+        <p>Como instalar, como jogar, o que faz cada botão, as opções de acessibilidade e o cadastro de alunos para professores. Tudo passo a passo, com as telas do jogo e sem termos técnicos.</p>
+        <a class="tut-cta" href="tutorial.html">Abrir o tutorial completo →</a>
+      </div>
+      <img src="t_config.jpg" alt="Tela de configurações do jogo">
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="in">
+    <div>
+      <h2>Leve a Sala Matemágica para o celular ou o tablet.</h2>
+      <p>Grátis, sem anúncios e pronto para a primeira aula.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.fabriciofidelis.salamatemagica" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
+        <div><small>Baixe na</small><span>Play Store, grátis</span></div>
+      </a>
+    </div>
+    <img src="escola.jpg" alt="Escola Matemágica">
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Sala Matemágica · produto educacional desenvolvido em uma pesquisa de mestrado.<br>A lousa interativa desta página é uma demonstração.</div>
+    <nav>
+      <a href="https://sites.google.com/view/poltica-de-privacide/" target="_blank" rel="noopener">Privacidade</a>
+      <a href="https://sites.google.com/view/termos-de-servicos-sala-mate/" target="_blank" rel="noopener">Termos</a>
+      <a href="https://sites.google.com/view/aviso-de-saude-sala-matemagica/" target="_blank" rel="noopener">Aviso de saúde</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var qEl=$('q'), ansEl=$('ans'), bub=$('bubble'), screen=$('screen');
+  var mode='add', pts=0, lives=7, hits=0, cur=null, fixing=false, busy=false, bubT;
+  var FR=['maca','uva','laranja','melancia'];
+  var YES=['Acertou! 🎉','Muito bem!','Você é bom nisso!','Mandou bem! ⭐','Isso aí!'];
+  function r(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function make(){
+    var a,b,ans,txt;
+    if(mode==='add'){a=r(0,10);b=r(1,10);ans=a+b;txt=a+' + '+b+' = ?'}
+    else if(mode==='sub'){a=r(2,15);b=r(1,a);ans=a-b;txt=a+' − '+b+' = ?'}
+    else if(mode==='mul'){a=r(1,5);b=r(1,5);ans=a*b;txt=a+' × '+b+' = ?'}
+    else if(mode==='div'){b=r(1,5);ans=r(1,5);a=b*ans;txt=a+' ÷ '+b+' = ?'}
+    else {ans=r(1,4)+r(1,4);txt=null}
+    var opts=[ans], tries=0;
+    while(opts.length<4 && tries<200){tries++;var d=r(-4,4);var v=ans+d;if(v>=0&&opts.indexOf(v)<0)opts.push(v)}
+    return {ans:ans,txt:txt,opts:shuffle(opts)};
+  }
+  function render(){
+    cur=make(); fixing=false; busy=false;
+    if(cur.txt){qEl.className='q';qEl.textContent=cur.txt}
+    else{
+      // igual ao jogo: no máximo 4 por linha, linhas equilibradas, a mesma fruta repetida
+      var f=FR[r(0,3)], n=cur.ans, rows=Math.ceil(n/4), base=Math.floor(n/rows), extra=n%rows, h='';
+      for(var k=0;k<rows;k++){var c=base+(k<extra?1:0);h+='<div class="frow">';for(var i=0;i<c;i++)h+='<img src="'+f+'.png" alt="">';h+='</div>'}
+      qEl.className='q count'; qEl.innerHTML=h;
+    }
+    ansEl.innerHTML='';
+    cur.opts.forEach(function(v){
+      var b=document.createElement('button');b.type='button';b.textContent=v;b.dataset.v=v;
+      b.addEventListener('click',function(){pick(b,v)});ansEl.appendChild(b);
+    });
+  }
+  function say(t,ms){clearTimeout(bubT);bub.textContent=t;bub.classList.add('show');bubT=setTimeout(function(){bub.classList.remove('show')},ms||1400)}
+  function stars(btn){
+    var sr=screen.getBoundingClientRect(), br=btn.getBoundingClientRect();
+    for(var i=0;i<6;i++){var s=document.createElement('span');s.className='star';s.textContent=i%2?'⭐':'✨';
+      s.style.left=(br.left-sr.left+br.width/2-10)+'px';s.style.top=(br.top-sr.top+br.height/2-10)+'px';
+      s.style.setProperty('--dx',r(-70,70)+'px');s.style.setProperty('--dy',r(-90,-30)+'px');
+      screen.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),1000)}
+  }
+  function upd(){$('pts').textContent=pts;$('lives').textContent=lives;$('lvl').textContent=1+Math.floor(hits/5)}
+  function pick(btn,v){
+    if(busy)return;
+    if(fixing){
+      if(v===cur.ans){btn.classList.remove('hint');btn.classList.add('ok');busy=true;setTimeout(render,700)}
+      else{btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake')}
+      return;
+    }
+    if(v===cur.ans){
+      busy=true;pts+=10;hits++;upd();btn.classList.add('ok');stars(btn);
+      say(YES[r(0,YES.length-1)]);setTimeout(render,1100);
+    }else{
+      lives--;upd();btn.classList.add('bad');
+      if(lives<=0){busy=true;say('Fim de jogo! Você fez '+pts+' pontos 🏆',2200);setTimeout(reset,2300);return}
+      fixing=true;
+      [].forEach.call(ansEl.children,function(b){if(+b.dataset.v===cur.ans)b.classList.add('hint')});
+      say('A resposta certa é '+cur.ans+'. Toque nela!',2200);
+    }
+  }
+  function reset(){pts=0;lives=7;hits=0;upd();bub.classList.remove('show');render()}
+  $('reset').addEventListener('click',reset);
+  [].forEach.call(document.querySelectorAll('#modes button'),function(b){
+    b.addEventListener('click',function(){
+      mode=b.dataset.m;
+      [].forEach.call(document.querySelectorAll('#modes button'),function(x){x.setAttribute('aria-pressed',x===b)});
+      bub.classList.remove('show');render();
+    });
+  });
+  render();
+  var tr=$('track');
+  function step(d){var f=tr.querySelector('figure');tr.scrollBy({left:d*(f.offsetWidth+18),behavior:'smooth'})}
+  $('prev').addEventListener('click',function(){step(-1)});
+  $('next').addEventListener('click',function(){step(1)});
+})();
+</script>
+</body>
+</html>

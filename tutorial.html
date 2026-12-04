@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial completo · Sala Matemágica</title>
+<meta name="description" content="Tutorial passo a passo do Sala Matemágica: como instalar, como jogar, as contas, as dificuldades, a acessibilidade e o sistema de alunos para professores.">
+<meta name="theme-color" content="#e9eee6">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Nunito;src:url(nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--wall:#e9eee6;--card:#fffdf8;--ink:#22262d;--ink2:#4a5058;--board:#a1bd92;--board-d:#4e7a45;--frame:#e8c39d;--coral:#d9706b;--sun:#f5c04a;--ok:#2f9e5a;--bad:#d9534f}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--board-d)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(233,238,230,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(34,38,45,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:900;font-size:18px}
+.brand img{width:34px;height:34px;border-radius:10px}
+.mini-cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+
+.head{padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px)}
+.lousa{background:var(--board);border:clamp(10px,1.4vw,16px) solid var(--frame);border-radius:20px;padding:clamp(26px,4vw,44px) clamp(22px,3.4vw,40px);box-shadow:0 18px 36px -18px rgba(34,38,45,.4),inset 0 0 40px rgba(255,255,255,.12);text-align:center}
+.lousa h1{color:#fff;font-size:clamp(32px,5vw,56px);line-height:1.04;text-wrap:balance}
+.lousa p{color:rgba(255,255,255,.92);font-size:clamp(16px,1.7vw,19px);margin-top:12px;max-width:52ch;margin-inline:auto;text-wrap:pretty}
+
+.cols{display:grid;grid-template-columns:260px 1fr;gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:70px}
+.idx{position:sticky;top:78px;background:var(--card);border-radius:22px;padding:22px 20px}
+.idx strong{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.idx ol{list-style:none;counter-reset:i;display:grid;gap:3px}
+.idx a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);font-size:15px;padding:7px 10px;border-radius:12px;line-height:1.3}
+.idx a:hover{background:var(--wall)}
+.idx li{counter-increment:i}
+.idx a::before{content:counter(i);color:var(--board-d);font-weight:900;font-size:13px;min-width:16px}
+
+section{scroll-margin-top:80px;margin-bottom:clamp(40px,5vw,64px)}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--board-d);color:#fff;font-size:20px;margin-right:12px;vertical-align:4px}
+h3{font-size:21px;margin-top:26px}
+p{margin-top:12px;color:var(--ink2);max-width:66ch;text-wrap:pretty}
+p strong,li strong{color:var(--ink)}
+.sub{font-size:19px;color:var(--ink);margin-top:14px}
+
+.steps{list-style:none;counter-reset:s;margin-top:20px;display:grid;gap:14px}
+.steps li{counter-increment:s;background:var(--card);border-radius:18px;padding:18px 20px 18px 62px;position:relative;color:var(--ink2)}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:900}
+.steps li b{color:var(--ink)}
+
+ul.plain{list-style:none;margin-top:14px;display:grid;gap:10px;max-width:66ch}
+ul.plain li{position:relative;padding-left:30px;color:var(--ink2);line-height:1.5}
+ul.plain li::before{content:"";position:absolute;left:0;top:5px;width:19px;height:19px;border-radius:6px;background:var(--board) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+
+.shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+figure{flex:1 1 190px;max-width:230px}
+figure img{width:100%;border-radius:20px;border:6px solid #15171b;background:#15171b}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink2);line-height:1.35}
+
+.box{margin-top:22px;border-radius:18px;padding:18px 20px;background:var(--card);border-left:7px solid var(--board-d)}
+.box.warn{border-left-color:var(--sun)}
+.box.stop{border-left-color:var(--coral)}
+.box>b:first-child{display:block;margin-bottom:4px;font-size:18px;color:var(--ink)}
+.box p{margin-top:2px;color:var(--ink2)}
+
+.tw{overflow-x:auto;margin-top:20px;border-radius:18px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:460px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid rgba(34,38,45,.08);white-space:nowrap}
+th{background:var(--ink);color:#fff;font-size:14px}
+td:first-child{font-weight:900}
+tr:last-child td{border-bottom:0}
+td.w{white-space:normal;min-width:260px;color:var(--ink2);font-weight:700}
+
+.opt{margin-top:18px;display:grid;gap:12px}
+.opt div{background:var(--card);border-radius:16px;padding:16px 18px}
+.opt b{display:block;font-size:17px}
+.opt span{color:var(--ink2);font-size:16px}
+
+.cta{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(26px,4vw,40px);text-align:center;margin-bottom:60px}
+.cta h2{color:#fff}
+.cta p{color:#c9ccd1;margin-inline:auto}
+.play{display:inline-flex;align-items:center;gap:12px;background:var(--board-d);color:#fff;text-decoration:none;border-radius:16px;padding:14px 24px;margin-top:20px}
+.play svg{width:26px;height:26px;flex:none}
+.play small{display:block;font-size:12px;opacity:.8;line-height:1}
+.play span{display:block;font-size:18px;font-weight:900;line-height:1.2}
+
+footer{background:var(--ink);color:#c9ccd1;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:#fff;text-decoration:none}
+
+@media (max-width:900px){
+  .cols{grid-template-columns:1fr;gap:26px}
+  .idx{position:static}
+  .idx ol{grid-template-columns:1fr 1fr;display:grid}
+  h2 .n{width:36px;height:36px;font-size:18px;border-radius:12px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .idx ol{grid-template-columns:1fr}
+  figure{max-width:none;flex:1 1 140px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Sala Matemágica</a>
+    <a class="mini-cta" href="https://play.google.com/store/apps/details?id=com.fabriciofidelis.salamatemagica" target="_blank" rel="noopener">Baixar grátis</a>
+  </div>
+</header>
+
+<div class="wrap head">
+  <div class="lousa">
+    <h1>Tutorial completo</h1>
+    <p>Tudo o que dá para fazer no Sala Matemágica, explicado passo a passo.</p>
+  </div>
+</div>
+
+<div class="wrap cols">
+  <nav class="idx">
+    <strong>Nesta página</strong>
+    <ol>
+      <li><a href="#oque">O que é o jogo</a></li>
+      <li><a href="#instalar">Instalar no celular</a></li>
+      <li><a href="#menu">A tela inicial</a></li>
+      <li><a href="#jogar">Jogando a primeira vez</a></li>
+      <li><a href="#conta">Escolher o tipo de conta</a></li>
+      <li><a href="#dificuldade">Escolher a dificuldade</a></li>
+      <li><a href="#contagem">Contagem de objetos</a></li>
+      <li><a href="#personagens">Personagens</a></li>
+      <li><a href="#config">Configurações</a></li>
+      <li><a href="#acess">Acessibilidade</a></li>
+      <li><a href="#alunos">Vários alunos no mesmo aparelho</a></li>
+      <li><a href="#layout">Ajustar a tela</a></li>
+      <li><a href="#duvidas">Dúvidas frequentes</a></li>
+      <li><a href="#dicas">Dicas de uso</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <section id="oque">
+    <h2><span class="n">1</span>O que é o jogo</h2>
+    <p>O Sala Matemágica é um jogo de matemática para crianças pequenas. Em cada rodada aparece uma conta numa lousa, e embaixo dela quatro respostas. A criança toca na que ela acha certa.</p>
+    <p>Se acertar, o personagem fica feliz, fala uma frase de incentivo e ela ganha pontos. Se errar, o personagem fica triste, mas também fala algo animador, e o jogo mostra qual era a resposta certa.</p>
+    <ul class="plain">
+      <li>É para crianças da educação infantil e dos primeiros anos, inclusive em aula de reforço.</li>
+      <li>Funciona em celular e tablet Android. Não funciona em iPhone.</li>
+      <li>É grátis, não tem anúncio, não tem compras dentro do jogo e não pede cadastro.</li>
+      <li>Depois de instalado, funciona sem internet.</li>
+    </ul>
+    <div class="shots">
+      <figure><img src="menu.jpg" alt="Tela inicial do jogo"><figcaption>A tela inicial</figcaption></figure>
+      <figure><img src="t_jogo.jpg" alt="Uma conta na lousa com quatro respostas"><figcaption>Uma conta para responder</figcaption></figure>
+      <figure><img src="acerto.jpg" alt="A professora comemorando um acerto"><figcaption>A professora comemorando o acerto</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <h2><span class="n">2</span>Instalar no celular ou tablet</h2>
+    <p>Você faz isso uma vez só, e leva menos de dois minutos.</p>
+    <ol class="steps">
+      <li>No celular, procure o ícone colorido da <b>Play Store</b>, que é a loja de aplicativos. Ele já vem instalado em todo aparelho Android.</li>
+      <li>Toque na <b>barra de busca</b>, lá em cima, e escreva <b>Sala Matemágica</b>. Se o acento atrapalhar, pode escrever sem: <i>sala matemagica</i>.</li>
+      <li>Toque no jogo na lista. Confira o nome do criador embaixo do título, para ter certeza de que é o certo.</li>
+      <li>Toque no botão verde <b>Instalar</b> e espere a barrinha terminar. Com internet boa, demora menos de um minuto.</li>
+      <li>Quando o botão virar <b>Abrir</b>, toque nele. O jogo também fica guardado na tela do celular, junto com os outros aplicativos.</li>
+    </ol>
+    <div class="box">
+      <b>Mais fácil ainda</b>
+      <p>Se você já está lendo esta página no celular, é só tocar no botão <b>Baixar grátis</b>, lá em cima. Ele abre o jogo direto na loja, sem precisar procurar.</p>
+    </div>
+    <div class="box warn">
+      <b>Se pedir para entrar numa conta</b>
+      <p>Para baixar qualquer aplicativo, a Play Store pede uma conta do Google (aquele e-mail que termina em <i>@gmail.com</i>). Se o aparelho é seu e você já usa há algum tempo, a conta já está lá e nada será pedido.</p>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2><span class="n">3</span>A tela inicial</h2>
+    <p>É a primeira tela que aparece quando o jogo abre. Tudo começa por ela, e você sempre volta para cá.</p>
+    <div class="shots">
+      <figure><img src="menu.jpg" alt="Tela inicial com recorde, nível e os três botões"><figcaption>A tela inicial com a professora</figcaption></figure>
+      <figure><img src="dino_menu.jpg" alt="Tela inicial com o Dino"><figcaption>A mesma tela depois de liberar o Dino</figcaption></figure>
+    </div>
+    <p class="sub">O que tem em cada canto:</p>
+    <ul class="plain">
+      <li><b>Recorde</b>, no alto à esquerda: a maior pontuação já feita neste aparelho.</li>
+      <li><b>Nível</b>, logo abaixo: o nível do jogador. Ele vai subindo conforme a criança joga e nunca volta atrás.</li>
+      <li><b>Engrenagem</b> ⚙️, no alto à direita: abre as Configurações, onde fica tudo o que pode ser ajustado.</li>
+      <li><b>Skins</b>, o botão quadradinho do lado: é onde ficam os personagens. Quando aparece uma bolinha vermelha nele, é porque tem personagem novo esperando para ser liberado.</li>
+      <li><b>Iniciar</b>: começa a jogar na hora.</li>
+      <li><b>Conta</b>: escolhe se vai ser de mais, de menos, de vezes, de dividir, ou contagem de objetos.</li>
+      <li><b>Dificuldade</b>: escolhe o tamanho dos números.</li>
+    </ul>
+    <div class="box">
+      <b>Na dúvida, é só tocar em Iniciar</b>
+      <p>O jogo já vem pronto para usar. Mexer em Conta e Dificuldade é opcional, e fica guardado para a próxima vez.</p>
+    </div>
+  </section>
+
+  <section id="jogar">
+    <h2><span class="n">4</span>Jogando a primeira vez</h2>
+    <ol class="steps">
+      <li>Na tela inicial, toque em <b>Iniciar</b>.</li>
+      <li>A conta aparece na lousa verde, por exemplo <b>10 + 2 = ?</b>. Embaixo ficam quatro respostas.</li>
+      <li>A criança toca na resposta que achar certa. Não precisa segurar nem apertar forte: um toque rápido basta.</li>
+      <li>Se acertar, a professora levanta os braços, fala uma frase de parabéns e a pontuação lá em cima aumenta.</li>
+      <li>Se errar, ela perde um coração ❤️ e o jogo mostra qual era a resposta certa.</li>
+      <li>A rodada continua até os corações acabarem. Aí aparece um aviso com a pontuação final, e o jogo volta para a tela inicial.</li>
+    </ol>
+    <div class="shots">
+      <figure><img src="t_jogo.jpg" alt="Tela do jogo"><figcaption>Pontos e nível à esquerda, corações à direita</figcaption></figure>
+      <figure><img src="acerto.jpg" alt="Tela depois de um acerto"><figcaption>Depois do acerto, a fala aparece num balão</figcaption></figure>
+      <figure><img src="dino_jogo.jpg" alt="O mesmo jogo com o Dino"><figcaption>Com outro personagem, muda o cenário</figcaption></figure>
+    </div>
+    <p class="sub">O que significa cada coisa na tela do jogo:</p>
+    <ul class="plain">
+      <li><b>Pontos</b>: quanto a criança já fez <i>nesta</i> rodada. Começa do zero toda vez.</li>
+      <li><b>Corações</b>: quantas chances ainda restam. Cada erro tira um.</li>
+      <li><b>Reiniciar</b>: começa a rodada de novo, do zero, sem precisar sair.</li>
+      <li><b>Barra que diminui</b>: só aparece se o cronômetro estiver ligado. Ela mostra o tempo que falta para responder.</li>
+    </ul>
+    <div class="box warn">
+      <b>Perder não é problema</b>
+      <p>Quando os corações acabam, nada é perdido: o recorde e o nível continuam guardados. É só tocar em Iniciar de novo.</p>
+    </div>
+  </section>
+
+  <section id="conta">
+    <h2><span class="n">5</span>Escolher o tipo de conta</h2>
+    <p>Na tela inicial, toque em <b>Conta</b>. Aqui você decide o que a criança vai treinar. A escolha fica marcada em azul e vale para as próximas rodadas.</p>
+    <div class="shots">
+      <figure><img src="conta.jpg" alt="Tela de escolha do tipo de conta"><figcaption>A tela Conta</figcaption></figure>
+    </div>
+    <p class="sub">As três formas de misturar as contas:</p>
+    <ul class="plain">
+      <li><b>Sequencial</b>: o jogo fica um tempo numa operação só e depois troca para a próxima, na ordem: mais, menos, vezes, dividir. A troca acontece a cada quatro perguntas, o que dá tempo de a criança pegar o jeito antes de mudar.</li>
+      <li><b>Aleatório</b>: cada pergunta vem de uma operação sorteada. É o treino mais variado, bom para quem já domina as quatro.</li>
+      <li><b>Contagem de Objetos</b>: não aparece conta escrita. Aparecem figuras na lousa para a criança contar. É o mais indicado para quem ainda está aprendendo os números.</li>
+    </ul>
+    <p class="sub">Ou uma operação só, o tempo todo:</p>
+    <p>Mais abaixo, em <b>Ou escolha um tipo fixo</b>, ficam os botões <b>Adição</b>, <b>Subtração</b>, <b>Multiplicação</b> e <b>Divisão</b>. Tocando em um deles, o jogo só traz aquele tipo de conta. É o melhor jeito de trabalhar uma dificuldade específica, como a tabuada do 3.</p>
+    <div class="box">
+      <b>As contas nunca saem estranhas</b>
+      <p>Na subtração o jogo nunca dá resultado negativo, e na divisão a conta sempre sai exata, sem sobrar resto. A criança não vai esbarrar em nada que ainda não aprendeu.</p>
+    </div>
+  </section>
+
+  <section id="dificuldade">
+    <h2><span class="n">6</span>Escolher a dificuldade</h2>
+    <p>Na tela inicial, toque em <b>Dificuldade</b>. O que muda é o tamanho dos números, a quantidade de corações e os pontos que cada acerto vale. O nível escolhido fica com um ✓ do lado.</p>
+    <div class="shots">
+      <figure><img src="dificuldade.jpg" alt="Tela de escolha da dificuldade"><figcaption>Os cinco níveis</figcaption></figure>
+    </div>
+    <div class="tw">
+      <table>
+        <tr><th>Nível</th><th>Números</th><th>Corações</th><th>Pontos por acerto</th></tr>
+        <tr><td>Super fácil</td><td>de 0 a 5</td><td>7</td><td>30</td></tr>
+        <tr><td>Fácil</td><td>de 0 a 10</td><td>7</td><td>50</td></tr>
+        <tr><td>Médio</td><td>de 0 a 20</td><td>10</td><td>100</td></tr>
+        <tr><td>Difícil</td><td>de 0 a 50</td><td>15</td><td>150</td></tr>
+        <tr><td>Muito difícil</td><td>de 0 a 100</td><td>20</td><td>200</td></tr>
+      </table>
+    </div>
+    <p>Repare que nos níveis mais altos a criança ganha <i>mais</i> corações e <i>mais</i> tempo por pergunta. É de propósito: as contas ficam mais puxadas, mas ela tem mais espaço para pensar e errar.</p>
+    <div class="box warn">
+      <b>Por onde começar</b>
+      <p>Com criança bem pequena, comece no <b>Super fácil</b>. Se ela estiver acertando quase tudo sem pensar muito, suba um nível. Se estiver perdendo os corações rápido e desanimando, desça um.</p>
+    </div>
+    <div class="box stop">
+      <b>Sobre o "Muito difícil"</b>
+      <p>Só neste nível o jogo vigia respostas batidas muito rápido, sempre no mesmo lugar da tela, para ninguém somar pontos no chute. Se isso acontecer, os pontos e o nível do jogador voltam para zero. Com criança pequena, o melhor é ficar nos níveis de baixo.</p>
+    </div>
+  </section>
+
+  <section id="contagem">
+    <h2><span class="n">7</span>Contagem de objetos</h2>
+    <p>Esse modo merece uma explicação à parte, porque é o mais usado com as crianças menores. Em vez da conta escrita, a lousa mostra figuras, e a criança responde <b>quantas</b> ela está vendo.</p>
+    <ul class="plain">
+      <li>As figuras mudam conforme o personagem: com a professora são frutas, com o Dino são dinossauros, com a Astronauta são bichinhos do espaço.</li>
+      <li>Aparecem poucas figuras de cada vez, organizadas em linhas, para a criança conseguir contar com o dedo.</li>
+      <li>Neste modo o jogo não passa do nível <b>Fácil</b>, mesmo que outro esteja escolhido. É proposital, para a conta continuar possível de contar na mão.</li>
+    </ul>
+    <p>Existe ainda uma ajuda extra, a <b>Contagem por toque</b>, que fica em Acessibilidade: com ela ligada, cada figura que a criança toca encolhe e faz um barulhinho, e o total já contado aparece embaixo da lousa. Assim ela não se perde no meio da contagem.</p>
+  </section>
+
+  <section id="personagens">
+    <h2><span class="n">8</span>Personagens</h2>
+    <p>São três, e eles mudam o cenário, as falas, a voz e as figuras da contagem. Para ver todos, toque no botão <b>Skins</b>, na tela inicial.</p>
+    <div class="shots">
+      <figure><img src="t_skins.jpg" alt="Tela de personagens"><figcaption>A lista de personagens</figcaption></figure>
+      <figure><img src="astronauta.jpg" alt="O jogo com a Astronauta"><figcaption>A Astronauta tem cenário próprio</figcaption></figure>
+    </div>
+    <ul class="plain">
+      <li><b>Professora</b>: vem liberada desde o começo.</li>
+      <li><b>Astronauta</b>: libera quando o jogador chega ao nível 5.</li>
+      <li><b>Dino</b>: libera no nível 10.</li>
+    </ul>
+    <p class="sub">Como subir de nível</p>
+    <p>O nível sobe com os pontos somados ao longo das rodadas, e não com uma rodada só. Ele nunca desce: mesmo que a criança perca todos os corações, o que já subiu continua lá. Nas dificuldades mais altas cada acerto vale mais, então o nível sobe mais rápido.</p>
+    <p>Quando um personagem fica disponível, aparece uma bolinha vermelha no botão Skins. Aí é só entrar, tocar em <b>Desbloquear</b> e depois em <b>Selecionar</b>.</p>
+  </section>
+
+  <section id="config">
+    <h2><span class="n">9</span>Configurações</h2>
+    <p>Toque na <b>engrenagem</b> ⚙️, no alto da tela inicial. Tudo aqui é opcional, e cada mudança já vale na rodada seguinte.</p>
+    <div class="shots">
+      <figure><img src="t_config.jpg" alt="Tela de configurações"><figcaption>A tela de Configurações</figcaption></figure>
+      <figure><img src="t_politicas.jpg" alt="Janela de políticas"><figcaption>Os documentos do jogo</figcaption></figure>
+    </div>
+    <div class="opt">
+      <div><b>Usar timer nas questões</b><span>Liga o cronômetro. Se o tempo acabar, conta como erro e some um coração. <b>Desligado, a criança responde sem pressa</b>, e muita gente prefere assim com os menores. Com ele ligado, responder rápido dá pontos extras.</span></div>
+      <div><b>Subir dificuldade automaticamente</b><span>O jogo vai aumentando o nível sozinho conforme a criança joga bastante numa mesma rodada. Bom para quem já pegou o jeito; atrapalha quem ainda está começando.</span></div>
+      <div><b>Ativar sons</b><span>Liga e desliga os barulhinhos de toque e o tique do cronômetro. Útil para usar em sala sem incomodar.</span></div>
+      <div><b>Volume</b><span>A barrinha que controla o volume dos sons do jogo.</span></div>
+      <div><b>Acessibilidade</b><span>Abre a lista de ajustes para a criança jogar do jeito dela. É a parte mais importante para quem tem alguma dificuldade, e está explicada no próximo item.</span></div>
+      <div><b>Sistema de usuários</b><span>Liga o cadastro de vários alunos no mesmo aparelho. Explicado mais abaixo.</span></div>
+      <div><b>Ajustar Layout</b><span>Serve para mover a lousa, as respostas e o personagem, caso em algum aparelho fiquem fora do lugar.</span></div>
+      <div><b>Políticas</b><span>Abre os documentos do jogo: privacidade, termos, aviso de saúde e permissões. Eles abrem no navegador do celular.</span></div>
+    </div>
+  </section>
+
+  <section id="acess">
+    <h2><span class="n">10</span>Acessibilidade</h2>
+    <p>Em <b>Configurações → Acessibilidade</b>. São ajustes para a criança conseguir jogar do jeito que funciona melhor para ela. Dá para ligar um, vários ou nenhum, e eles ficam salvos para cada aluno cadastrado.</p>
+    <div class="opt">
+      <div><b>Modo simplificado</b><span>Tira o cenário e o personagem da tela. Fica só a conta e as respostas, bem grandes, num quadro escuro de bastante contraste. Ajuda quem se distrai fácil ou enxerga pouco.</span></div>
+      <div><b>Quantidade de respostas</b><span>Em vez de quatro alternativas, mostra só duas. Com isso a escolha fica mais simples para quem está começando.</span></div>
+      <div><b>Respostas bem diferentes</b><span>Deixa as respostas erradas bem longe da certa, e não deixa que terminem no mesmo algarismo. Por exemplo, para 2 + 2 ela pode oferecer 4, 10 e 23, em vez de 4, 5 e 6.</span></div>
+      <div><b>Responder por voz</b><span>A criança fala o resultado em voz alta, e o jogo entende, sem precisar tocar na tela. Na primeira vez, o celular pergunta se o jogo pode usar o microfone, e é preciso responder que sim. Funciona melhor com o pacote de português instalado no reconhecimento de voz do Google.</span></div>
+      <div><b>Narração dos números</b><span>O jogo lê a conta em voz alta ("Quanto é 3 mais 4?") e, depois da resposta, diz se acertou e qual era a certa. Dá para escolher entre a voz gravada do personagem e a voz do próprio celular. Não é usada na contagem de objetos.</span></div>
+      <div><b>Desativar todas as vozes</b><span>Silencia todas as falas de uma vez. Os cliques e o tique do cronômetro continuam.</span></div>
+      <div><b>Contagem por toque</b><span>No modo de contagem, cada figura tocada encolhe e faz um som, e o total já contado aparece embaixo da lousa.</span></div>
+      <div><b>Destacar opções</b><span>Pinta cada resposta de uma cor diferente (azul, verde, amarelo e vermelho), o que ajuda a criança a não se perder entre as alternativas.</span></div>
+      <div><b>Correção</b><span>Já vem ligada. Quando a criança erra, o jogo mostra a resposta certa com um ✓ verde e as outras com um ✕ vermelho, e só segue depois que ela toca na certa, sem ganhar ponto por isso. Desligada, o jogo passa direto para a próxima conta.</span></div>
+    </div>
+    <div class="box">
+      <b>Sugestão para começar</b>
+      <p>Com uma criança que está se frustrando, uma boa combinação é: cronômetro desligado, duas respostas, respostas bem diferentes e correção ligada. Depois, conforme ela ganha confiança, você vai tirando as ajudas uma por uma.</p>
+    </div>
+  </section>
+
+  <section id="alunos">
+    <h2><span class="n">11</span>Vários alunos no mesmo aparelho</h2>
+    <p>Esta parte é pensada para professores. Com ela, cada aluno entra com o nome dele e tem recorde, nível, personagens e ajustes separados, mesmo todos usando o mesmo tablet.</p>
+
+    <h3>Ligar o sistema, uma vez só</h3>
+    <ol class="steps">
+      <li>Abra as <b>Configurações</b> pela engrenagem.</li>
+      <li>Desça até <b>Sistema de usuários para professores</b> e ligue a chavinha.</li>
+      <li>Aparece uma janela pedindo o <b>nome do administrador</b>, que é você, e uma <b>senha</b> de pelo menos 4 caracteres. Escreva a senha duas vezes e toque em <b>Ativar</b>.</li>
+      <li>Pronto. Daí em diante, ao abrir o jogo, aparece primeiro a tela de entrada.</li>
+    </ol>
+    <div class="shots">
+      <figure><img src="t_config.jpg" alt="Configurações com a chave do sistema de usuários"><figcaption>A chave fica nas Configurações</figcaption></figure>
+      <figure><img src="t_admin.jpg" alt="Janela de criação do administrador"><figcaption>Criando o administrador</figcaption></figure>
+      <figure><img src="t_login.jpg" alt="Tela de entrada"><figcaption>A tela de entrada</figcaption></figure>
+    </div>
+    <div class="box stop">
+      <b>Anote a senha num lugar seguro</b>
+      <p>Só o administrador pode desligar o sistema, cadastrar alunos e trocar a própria senha, e ele precisa digitar a senha atual para isso. Não existe recuperação dentro do jogo: se a senha for esquecida, o jeito é apagar os dados do aplicativo pelas configurações do celular, o que apaga também o progresso dos alunos.</p>
+    </div>
+
+    <h3>Cadastrar os alunos</h3>
+    <ol class="steps">
+      <li>Entre com o <b>seu nome</b> e a sua senha.</li>
+      <li>Na tela inicial aparecem dois botões a mais, que só você enxerga: <b>Ranking</b> e <b>Alunos</b>.</li>
+      <li>Toque em <b>Alunos</b> e depois em <b>+ Novo aluno</b>.</li>
+      <li>Escreva o nome da criança e confirme. Repita para cada uma da turma. O aluno não tem senha: ele entra só com o nome.</li>
+    </ol>
+    <div class="shots">
+      <figure><img src="t_menuprof.jpg" alt="Tela inicial do professor"><figcaption>A tela inicial com os botões do professor</figcaption></figure>
+      <figure><img src="t_novoaluno.jpg" alt="Janela de novo aluno"><figcaption>Cadastrando um aluno</figcaption></figure>
+      <figure><img src="t_alunos.jpg" alt="Lista de alunos"><figcaption>A lista da turma</figcaption></figure>
+    </div>
+
+    <h3>Acompanhar a turma</h3>
+    <p>Tocando no nome de um aluno na lista, você vê a ficha dele: recorde, nível atual, posição no ranking, quantas respostas ele acertou e quantas errou. Nessa mesma tela dá para <b>editar o nome</b>, <b>desbloquear um personagem</b> para ele como recompensa, ou <b>apagar o usuário</b>.</p>
+    <p>O botão <b>Ranking</b>, na tela inicial, mostra a lista da turma ordenada pelo recorde, com medalha para os três primeiros.</p>
+    <div class="shots">
+      <figure><img src="aluno.jpg" alt="Ficha de um aluno"><figcaption>A ficha do aluno</figcaption></figure>
+      <figure><img src="t_ranking.jpg" alt="Janela de ranking"><figcaption>A janela do Ranking</figcaption></figure>
+    </div>
+
+    <h3>Trocar de aluno</h3>
+    <p>Na tela inicial há um botão de <b>sair</b>. Ele leva de volta para a tela de entrada, para a próxima criança escrever o nome dela. O progresso de cada um fica guardado.</p>
+    <div class="box warn">
+      <b>Para desligar o sistema depois</b>
+      <p>Volte em Configurações, desligue a chavinha e digite a senha do administrador. O jogo volta ao normal, com um jogador só, mas os dados dos alunos ficam guardados caso você ligue de novo.</p>
+    </div>
+  </section>
+
+  <section id="layout">
+    <h2><span class="n">12</span>Ajustar a tela</h2>
+    <p>Em <b>Configurações → Ajustar Layout</b>. Serve para quando, num aparelho específico, a lousa, as respostas ou o personagem ficarem grandes demais, pequenos demais ou fora do lugar.</p>
+    <ol class="steps">
+      <li>Toque em <b>Ajustar Layout</b>.</li>
+      <li><b>Arraste com um dedo</b> a parte que você quer mover.</li>
+      <li>Para mudar o tamanho, <b>coloque dois dedos</b> em cima dela e afaste ou aproxime, como quando se dá zoom numa foto.</li>
+      <li>Toque em <b>Salvar</b>. Se ficar ruim, toque em <b>Restaurar</b> e tudo volta como era.</li>
+    </ol>
+    <div class="shots">
+      <figure><img src="t_editor.jpg" alt="Editor de layout"><figcaption>O editor de tela</figcaption></figure>
+    </div>
+    <p>O ajuste é salvo separadamente para cada personagem, então, se você trocar de personagem, pode precisar ajustar de novo.</p>
+  </section>
+
+  <section id="duvidas">
+    <h2><span class="n">13</span>Dúvidas frequentes</h2>
+    <div class="opt">
+      <div><b>Preciso de internet para jogar?</b><span>Só para baixar. Depois disso o jogo funciona offline, inclusive no avião ou num lugar sem sinal. Só os documentos de políticas precisam de internet, porque abrem no navegador.</span></div>
+      <div><b>O jogo cobra alguma coisa depois?</b><span>Não. Não tem anúncio, não tem assinatura e não tem nada para comprar dentro dele.</span></div>
+      <div><b>Funciona no iPhone?</b><span>Não. Por enquanto é só para Android, que é a maioria dos celulares e tablets.</span></div>
+      <div><b>O jogo guarda dados da criança?</b><span>O que ele guarda (nome, pontos, nível) fica dentro do próprio aparelho e não é enviado para lugar nenhum.</span></div>
+      <div><b>Esqueci a senha do administrador. E agora?</b><span>Não dá para recuperar dentro do jogo. A única saída é apagar os dados do aplicativo nas configurações do celular, e isso apaga também o progresso dos alunos.</span></div>
+      <div><b>A bolinha vermelha no botão Skins não sai.</b><span>Ela avisa que tem personagem novo para liberar. Entre em Skins e toque em Desbloquear no personagem que estiver disponível.</span></div>
+      <div><b>A criança não consegue responder a tempo.</b><span>Desligue o cronômetro em Configurações. Sem ele, ela pode pensar o quanto quiser.</span></div>
+      <div><b>O personagem não fala nada.</b><span>Confira se os sons estão ligados em Configurações, se a opção "Desativar todas as vozes" está desligada em Acessibilidade e se o volume do próprio celular não está no mudo.</span></div>
+      <div><b>A resposta por voz não está funcionando.</b><span>Confira se o jogo tem permissão para usar o microfone. Fale num lugar sem barulho e com o celular perto. Ajuda bastante instalar o pacote de português do reconhecimento de voz do Google no aparelho.</span></div>
+      <div><b>Dá para usar em sala sem incomodar?</b><span>Dá. Desligue os sons em Configurações: o jogo continua funcionando com o retorno visual, só em silêncio.</span></div>
+    </div>
+  </section>
+
+  <section id="dicas">
+    <h2><span class="n">14</span>Dicas de uso</h2>
+    <ul class="plain">
+      <li><b>Sessões curtas valem mais.</b> De 10 a 15 minutos por vez rende mais do que uma hora cansativa.</li>
+      <li><b>Fique perto nas primeiras vezes.</b> Depois de pegar o jeito, a criança joga sozinha.</li>
+      <li><b>Comece pela contagem de objetos</b> se ela ainda não lê bem os números, e só depois passe para as contas escritas.</li>
+      <li><b>Use uma operação fixa</b> quando quiser trabalhar uma dificuldade específica, como a tabuada do 3.</li>
+      <li><b>Comemore o erro corrigido.</b> Quando a criança erra e depois toca na resposta certa, ela aprendeu alguma coisa ali.</li>
+      <li><b>Deixe o personagem novo como meta.</b> Chegar ao nível 5 e liberar a Astronauta costuma animar bastante.</li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <h2>Pronto para começar</h2>
+    <p>Baixe o jogo e siga este tutorial com o celular na mão.</p>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.fabriciofidelis.salamatemagica" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
+      <div><small>Baixe na</small><span>Play Store, grátis</span></div>
+    </a>
+  </div>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Sala Matemágica · produto educacional desenvolvido em uma pesquisa de mestrado.</div>
+    <nav><a href="index.html">Voltar para o início</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>
